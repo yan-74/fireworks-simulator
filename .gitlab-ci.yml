@@ -24,10 +24,4 @@ build-release:
 test:
   stage: test
   script:
-    - mkdir -p TestResults
-    - dotnet test ShapeLibraryTests/ShapeLibraryTests.csproj --logger:"junit;LogFilePath=./TestResults/{assembly}-test-result.xml;MethodFormat=Class;FailureBodyFormat=Verbose"
-  artifacts:
-    when: always
-    reports:
-      junit:
-        - TestResults/*.xml
+    - dotnet test ShapeLibraryTests/ShapeLibraryTests.csproj
