@@ -1,0 +1,33 @@
+stages:
+  - build
+  - test
+
+default:
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+
+build-debug:
+  stage: build
+  script:
+  - dotnet build -c Debug
+
+build-release:
+  stage: build
+  script:
+  - dotnet build -c Release
+  - dotnet publish -c Release -r win-x64 --self-contained false -o ./artifacts
+  - tar -cvf game.tar -C ./artifacts .
+  artifacts:
+    paths:
+    - game.tar
+
+
+test:
+  stage: test
+  script:
+    - mkdir -p TestResults
+    - dotnet test ShapeLibraryTests/ShapeLibraryTests.csproj --logger:"junit;LogFilePath=./TestResults/{assembly}-test-result.xml;MethodFormat=Class;FailureBodyFormat=Verbose"
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - TestResults/*.xml
