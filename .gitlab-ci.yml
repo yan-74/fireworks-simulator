@@ -24,6 +24,7 @@ build-release:
 test:
   stage: test
   script:
+    - dotnet add package JunitXml.TestLogger --version 6.1.0
     - 'dotnet test --test-adapter-path:. --logger:"junit;LogFilePath=..\artifacts\{assembly}-test-result.xml;MethodFormat=Class;FailureBodyFormat=Verbose"'
   artifacts:
     when: always
