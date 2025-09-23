@@ -24,7 +24,9 @@ build-release:
 test:
   stage: test
   script:
+    - cd ShapeLibraryTests/
     - dotnet add package JunitXml.TestLogger --version 6.1.0
+    - cd ../
     - 'dotnet test --test-adapter-path:. --logger:"junit;LogFilePath=..\artifacts\{assembly}-test-result.xml;MethodFormat=Class;FailureBodyFormat=Verbose"'
   artifacts:
     when: always
