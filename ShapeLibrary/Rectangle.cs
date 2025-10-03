@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace ShapeLibrary
 {
-    internal class Rectangle : IRectangle
+    public class Rectangle : IRectangle
     {
         public float X { get; }
 
