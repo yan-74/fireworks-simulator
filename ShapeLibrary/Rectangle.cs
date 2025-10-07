@@ -47,8 +47,8 @@ namespace ShapeLibrary
             List<Vector> vertices = new List<Vector>();
             Vector vertice1 = new Vector(X, Y);
             Vector vertice2 = new Vector(X + Width, Y);
-            Vector vertice3 = new Vector(X + Width, Y - Height);
-            Vector vertice4 = new Vector(X, Y - Height);
+            Vector vertice3 = new Vector(X + Width, Y + Height);
+            Vector vertice4 = new Vector(X, Y + Height);
             vertices.Add(vertice1);
             vertices.Add(vertice2);
             vertices.Add(vertice3);
