@@ -1,0 +1,54 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ShapeLibrary
+{
+    internal class Circle : ICircle
+    {
+        public float Radius { get; }
+
+        public Vector Center { get; }
+
+        public Colour Colour { get; }
+
+        private List<Vector> _vertices = null;
+        public List<Vector> Vertices
+        {
+            get
+            {
+                if (_vertices == null)
+                {
+                    _vertices = CalculateVertices();
+                }
+                return _vertices;
+            }
+        }
+
+        public Circle(float X, float Y, float radius, Colour colour)
+        {
+            Radius = radius;
+            Center = new Vector(X, Y);
+            Colour = colour;
+        }
+
+        public List<Vector> CalculateVertices()
+        {
+            List<Vector> vertices = new List<Vector>();
+            int numPoints = 6;
+            float angleBetween = (2 * (float)Math.PI) / numPoints;
+
+            for (int i=0; i<numPoints; i++)
+            {
+                float angle = angleBetween * i;
+                float X = 200 + 50 * (float)Math.Cos(angle);
+                float Y = 200 + 50 * (float)Math.Sin(angle);
+                vertices.Add(new Vector(X, Y));
+            }
+            return vertices;
+        }
+
+    }
+}
