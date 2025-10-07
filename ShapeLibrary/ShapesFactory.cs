@@ -13,7 +13,7 @@ namespace ShapeLibrary
         {
             return new Circle(X, Y, radius, colour);
         }
-        public static IRectangle CircleRectangle(float x, float y, float width, float height, Colour colour)
+        public static IRectangle CreateRectangle(float x, float y, float width, float height, Colour colour)
         {
             return new Rectangle(x, y, width, height, colour);
         }
