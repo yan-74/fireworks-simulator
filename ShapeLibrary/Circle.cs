@@ -37,14 +37,14 @@ namespace ShapeLibrary
         public List<Vector> CalculateVertices()
         {
             List<Vector> vertices = new List<Vector>();
-            int numPoints = 6;
+            int numPoints = 180;
             float angleBetween = (2 * (float)Math.PI) / numPoints;
 
             for (int i=0; i<numPoints; i++)
             {
                 float angle = angleBetween * i;
-                float X = 200 + 50 * (float)Math.Cos(angle);
-                float Y = 200 + 50 * (float)Math.Sin(angle);
+                float X = Center.X + Radius * (float)Math.Cos(angle);
+                float Y = Center.Y + Radius * (float)Math.Sin(angle);
                 vertices.Add(new Vector(X, Y));
             }
             return vertices;

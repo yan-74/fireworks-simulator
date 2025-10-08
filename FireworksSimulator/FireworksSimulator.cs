@@ -74,14 +74,14 @@ public class FireworksSimulator : Game
             // Only add ball if position is valid
             if (position.HasValue)
             {
-                _shapes.Add(ShapesFactory.CreateCircle(position.Value.X, position.Value.Y, 50, new Colour(0, 255, 0)));
+                _shapes.Add(ShapesFactory.CreateCircle(position.Value.X, position.Value.Y, 15, new Colour(0, 255, 0)));
             }
         }
         if (_customMouse.IsRightButtonClicked())
         {
             if (position.HasValue)
             {
-                _shapes.Add(ShapesFactory.CreateRectangle(position.Value.X, position.Value.Y, 100, 100, new Colour(0, 0, 255)));
+                _shapes.Add(ShapesFactory.CreateRectangle(position.Value.X, position.Value.Y, 10, 10, new Colour(0, 0, 255)));
             }
         }
         if (_customMouse.IsMiddleButtonClicked())
