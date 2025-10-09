@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -29,6 +30,14 @@ namespace ShapeLibrary
 
         public Circle(float X, float Y, float radius, Colour colour)
         {
+            if (radius <= 0)
+            {
+                throw new ArgumentException("radius must be larger than 0");
+            }
+            if(colour == null)
+            {
+                throw new ArgumentNullException("colour must not be null");
+            }
             Radius = radius;
             Center = new Vector(X, Y);
             Colour = colour;
