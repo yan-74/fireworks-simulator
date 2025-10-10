@@ -27,8 +27,8 @@ namespace ShapeLibrary.Tests
             Rectangle test = new Rectangle(50, 50, 100, 100, new Colour(0, 0, 0));
             Assert.AreEqual(test.Vertices[0], new Vector(50, 50));
             Assert.AreEqual(test.Vertices[1], new Vector(150, 50));
-            Assert.AreEqual(test.Vertices[2], new Vector(150, -50));
-            Assert.AreEqual(test.Vertices[3], new Vector(50, -50));
+            Assert.AreEqual(test.Vertices[2], new Vector(150, 150));
+            Assert.AreEqual(test.Vertices[3], new Vector(50, 150));
         }
     }
 }
