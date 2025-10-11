@@ -77,7 +77,7 @@ public class FireworksSimulator : Game
             // Only add ball if position is valid
             if (position.HasValue)
             {
-                IParticle newParticle = ParticleFactory.CreateParticle(position.Value.X, position.Value.Y, new Colour(0, 255, 0), 20);
+                IParticle newParticle = ParticleFactory.CreateParticle(position.Value.X, position.Value.Y, new Colour(0, 255, 0), 35);
                 newParticle.ApplyGravity();
                 newParticle.ApplyVelocity(new Vector(0, (float)_rand.NextDouble() * -20 - 10));
 

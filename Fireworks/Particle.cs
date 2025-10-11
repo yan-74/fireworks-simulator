@@ -50,7 +50,7 @@ namespace Fireworks
 
         public void ApplyGravity()
         {
-            Vector gravity = new Vector(0, 0.2f);
+            Vector gravity = new Vector(0, 0.75f);
             Acceleration = gravity;
         }
 
