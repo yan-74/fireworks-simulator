@@ -15,29 +15,24 @@ namespace Fireworks
 
         public Vector Position { get; private set; }
 
-        public ICircle Circle { get; }
+        public ICircle Circle { get; private set;  }
 
         public Colour Colour { get; }
 
         private int _lifespan;
+
+        public bool Done { 
+            get 
+            {
+                return _lifespan <= 0;
+            } 
+        }
 
         public Particle(float X, float Y, Colour colour, int lifespan)
         {
             Position = new Vector(X, Y);
             Colour = colour;
             _lifespan = lifespan;
-        }
-
-        public bool Done()
-        {
-            if(_lifespan <= 0)
-            {
-                return true;
-            }
-            else
-            {
-                return false;
-            }
         }
 
         public void ApplyGravity()
@@ -56,6 +51,9 @@ namespace Fireworks
             Position += Velocity;
             Velocity += Acceleration;
             Acceleration = Acceleration;
+
+            Circle = ShapesFactory.CreateCircle(Position.X, Position.Y, Circle.Radius, Circle.Colour);
+
             _lifespan--;
         }
     }
