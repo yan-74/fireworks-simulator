@@ -7,7 +7,7 @@ using ShapeLibrary;
 
 namespace Fireworks
 {
-    internal class Particle : IParticle
+    public class Particle : IParticle
     {
         public Vector Acceleration { get; private set; }
 
@@ -30,9 +30,22 @@ namespace Fireworks
 
         public Particle(float X, float Y, Colour colour, int lifespan)
         {
+            if (lifespan <= 0)
+            {
+                throw new ArgumentException("lifespan must be larger than 0");
+            }
+            if (colour == null)
+            {
+                throw new ArgumentNullException("colour must not be null");
+            }
             Position = new Vector(X, Y);
             Colour = colour;
             _lifespan = lifespan;
+
+            Velocity = new Vector(0, 0);
+            Acceleration = new Vector(0, 0);
+
+            Circle = ShapesFactory.CreateCircle(X, Y, 2.0f, colour);
         }
 
         public void ApplyGravity()
