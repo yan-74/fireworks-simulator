@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Fireworks
 {
-    internal class FireworkEnvironment
+    public class FireworkEnvironment
     {
         public List<IFirework> Fireworks { get; }
 
