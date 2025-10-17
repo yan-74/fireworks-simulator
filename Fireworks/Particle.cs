@@ -7,7 +7,7 @@ using ShapeLibrary;
 
 namespace Fireworks
 {
-    public class Particle : IParticle
+    internal class Particle : IParticle
     {
         public Vector Acceleration { get; private set; }
 
@@ -33,10 +33,6 @@ namespace Fireworks
             if (lifespan <= 0)
             {
                 throw new ArgumentException("lifespan must be larger than 0");
-            }
-            if (colour == null)
-            {
-                throw new ArgumentNullException("colour must not be null");
             }
             Position = new Vector(X, Y);
             Colour = colour;
