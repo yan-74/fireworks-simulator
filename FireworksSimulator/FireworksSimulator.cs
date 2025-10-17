@@ -1,10 +1,12 @@
 ﻿using DrawingLib.Graphics;
 using DrawingLibrary.Graphics;
 using DrawingLibrary.Input;
+using Fireworks;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using ShapeLibrary;
+using System;
 using System.Collections.Generic;
 
 namespace FireworksSimulator;
@@ -16,10 +18,9 @@ public class FireworksSimulator : Game
     private SpritesRenderer _spritesRenderer;
     private int _width;
     private int _height;
-    private List<IShape> _shapes;
+    private List<IParticle> _particles;
     private Color _backgroundColor;
-    private ICircle _circle;
-    private IRectangle _rectangle;
+    private Random _rand;
 
     private RenderTarget2D _renderTarget;
     private Screen _screen;
@@ -43,7 +44,9 @@ public class FireworksSimulator : Game
     {
         this.Window.AllowUserResizing = true;
 
-        _shapes = new List<IShape>();
+        _particles = new List<IParticle>();
+
+        _rand = new Random();
 
         _renderTarget = new RenderTarget2D(GraphicsDevice, 640, 480);
         _screen = new Screen(_renderTarget);
@@ -74,9 +77,14 @@ public class FireworksSimulator : Game
             // Only add ball if position is valid
             if (position.HasValue)
             {
-                _shapes.Add(ShapesFactory.CreateCircle(position.Value.X, position.Value.Y, 15, new Colour(0, 255, 0)));
+                IParticle newParticle = ParticleFactory.CreateParticle(position.Value.X, position.Value.Y, new Colour(0, 255, 0), 35);
+                newParticle.ApplyGravity();
+                newParticle.ApplyVelocity(new Vector(0, (float)_rand.NextDouble() * -20 - 10));
+
+                _particles.Add(newParticle);
             }
         }
+        /*
         if (_customMouse.IsRightButtonClicked())
         {
             if (position.HasValue)
@@ -87,10 +95,14 @@ public class FireworksSimulator : Game
         if (_customMouse.IsMiddleButtonClicked())
         {
             _shapes.Clear();
-        }
+        }*/
 
         base.Update(gameTime);
         _customMouse.Update();
+        foreach (IParticle p in _particles)
+        {
+            p.Update();
+        }
     }
 
     protected override void Draw(GameTime gameTime)
@@ -99,10 +111,15 @@ public class FireworksSimulator : Game
         GraphicsDevice.Clear(_backgroundColor);
 
         // TODO: Add your drawing code here
-        foreach (IShape shape in _shapes)
+        foreach (IParticle p in _particles)
         {
+            if (p.Done)
+            {
+                continue;
+            }
+
             _shapesRenderer.Begin();
-            _shapesRenderer.DrawShape(shape, 2);
+            _shapesRenderer.DrawShape(p.Circle, 2);
             _shapesRenderer.End();
             base.Draw(gameTime);
         }
