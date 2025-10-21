@@ -9,21 +9,26 @@ namespace Fireworks
 {
     internal class ExplosionPattern : IExplosionPattern
     {
+        private Random _random = new Random();
+
         public int NumberOfParticles { 
             get {
-                Random rand = new Random();
-                return rand.Next(60, 101);
+                return _random.Next(60, 101);
             } 
         }
 
         public Vector ExplosionVelocity {
             get
             {
-                Random rand = new Random();
-                return new Vector(rand.Next(1, 11), rand.Next(1, 11));
+                return new Vector((float)_random.NextDouble() * 4 - 2, (float)_random.NextDouble() * 4 - 2);
             }
         }
 
-        public Vector LaunchVelocity { get { return new Vector(0, 10); } }
+        public Vector LaunchVelocity { 
+            get 
+            { 
+                return new Vector(0, (float)_random.NextDouble() * 5 - 13); 
+            } 
+        }
     }
 }
