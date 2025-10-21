@@ -23,20 +23,21 @@ namespace Fireworks
 
         private bool _particlesNotCreated;
 
+        private Random _rand = new Random();
+
         public Firework(int width, int height, Colour colour, IExplosionPattern explosionPattern)
         {
-            Random rand = new Random();
             _width = width;
             _height = height;
             _colour = colour;
             //LIFESPAN SHOULD BE RANDOM
-            _lifespan = 35;
+            _lifespan = _rand.Next(10, 55);
             _explosionPattern = explosionPattern;
 
             _particlesNotCreated = true;
 
             Exploded = false;
-            Launcher = ParticleFactory.CreateParticle(rand.Next(0, width+1), height, _colour, _lifespan);
+            Launcher = ParticleFactory.CreateParticle(_rand.Next(0, width+1), height, _colour, _lifespan);
             Particles = new List<IParticle>();
         }
 
@@ -68,7 +69,7 @@ namespace Fireworks
                     Exploded = true;
                     for (int i = 0; i < _explosionPattern.NumberOfParticles; i++)
                     {
-                        IParticle explosionParticle = ParticleFactory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, _colour, _lifespan);
+                        IParticle explosionParticle = ParticleFactory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, _colour, _rand.Next(25, 60));
                         Particles.Add(explosionParticle);
                         explosionParticle.ApplyGravity();
                         explosionParticle.ApplyVelocity(Launcher.Velocity + _explosionPattern.ExplosionVelocity);
@@ -78,8 +79,9 @@ namespace Fireworks
                 //update exploded particles
                 else
                 {
-                    foreach (IParticle particle in Particles)
+                    for(int i=0; i<Particles.Count; i++)
                     {
+                        IParticle particle = Particles[i];
                         if (particle.Done)
                         {
                             Particles.Remove(particle);
