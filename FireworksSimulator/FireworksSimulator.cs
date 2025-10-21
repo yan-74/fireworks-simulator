@@ -39,7 +39,7 @@ public class FireworksSimulator : Game
 
         _rand = new Random();
 
-        _renderTarget = new RenderTarget2D(GraphicsDevice, 640, 480);
+        _renderTarget = new RenderTarget2D(GraphicsDevice, 640, 480, false, SurfaceFormat.Color, DepthFormat.None, 0, RenderTargetUsage.PreserveContents);
         _screen = new Screen(_renderTarget);
 
         _spritesRenderer = new SpritesRenderer(GraphicsDevice);
@@ -68,7 +68,7 @@ public class FireworksSimulator : Game
         if (_customKeyboard.IsKeyClicked(Keys.Space))
         {
             Colour fireworkColor = new Colour(_rand.Next(0, 256), _rand.Next(0, 256), _rand.Next(0, 256));
-            IFirework f = FireworkFactory.CreateFirework(_renderTarget.Width, _renderTarget.Height, fireworkColor);
+            IFirework f = FireworkFactory.CreateFirework(_screen.Width, _screen.Height, fireworkColor);
             _fireworkEnvironment.AddFirework(f);
         }
 
@@ -81,7 +81,7 @@ public class FireworksSimulator : Game
     protected override void Draw(GameTime gameTime)
     {
         _screen.Set();
-        GraphicsDevice.Clear(_backgroundColor);
+        //GraphicsDevice.Clear(_backgroundColor);
 
         // TODO: Add your drawing code here
         foreach (IFirework f in _fireworkEnvironment.Fireworks)
@@ -92,7 +92,7 @@ public class FireworksSimulator : Game
                 foreach(IParticle p in f.Particles)
                 {
                     _shapesRenderer.Begin();
-                    _shapesRenderer.DrawShape(p.Circle, 2);
+                    _shapesRenderer.DrawShape(p.Circle, 2 );
                     _shapesRenderer.End();
                 }
             }
@@ -100,16 +100,15 @@ public class FireworksSimulator : Game
             else
             {
                 _shapesRenderer.Begin();
-                _shapesRenderer.DrawShape(f.Launcher.Circle, 2);
+                _shapesRenderer.DrawShape(f.Launcher.Circle, 1);
                 _shapesRenderer.End();
-            }
-            
+            }     
         }
         _spritesRenderer.Begin(true);
         _spritesRenderer.Draw(_fadeTexture, new Rectangle(0, 0, _screen.Width, _screen.Height), Color.Black * 0.1f);
         _spritesRenderer.End();
-        base.Draw(gameTime);
         _screen.UnSet();
         _screen.Present(_spritesRenderer);
+        base.Draw(gameTime);
     }
 }
