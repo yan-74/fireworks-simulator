@@ -41,12 +41,12 @@ namespace Fireworks
             Velocity = new Vector(0, 0);
             Acceleration = new Vector(0, 0);
 
-            Circle = ShapesFactory.CreateCircle(X, Y, 2.0f, colour);
+            Circle = ShapesFactory.CreateCircle(X, Y, 1.0f, colour);
         }
 
         public void ApplyGravity()
         {
-            Vector gravity = new Vector(0, 0.75f);
+            Vector gravity = new Vector(0, 0.20f);
             Acceleration = gravity;
         }
 
