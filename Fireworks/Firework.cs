@@ -43,11 +43,25 @@ namespace Fireworks
 
         public Firework(int width, int height, float x, float y, Colour colour, int lifespan, IExplosionPattern explosionPattern)
         {
+            if(width <= 0 || height <= 0)
+            {
+                throw new ArgumentException("Width and Height must be greater than 0");
+            }
+            if (x < 0 || x > width)
+            {
+                throw new ArgumentException("X must be within bounds of screen width");
+            }
+            if (y < 0 || y > height)
+            {
+                throw new ArgumentException("Y must be within bounds of screen height");
+            }
             _width = width;
             _height = height;
             _colour = colour;
             _lifespan = lifespan;
             _explosionPattern = explosionPattern;
+
+            _particlesNotCreated = true;
 
             Exploded = false;
             Launcher = ParticleFactory.CreateParticle(x, y, colour, lifespan);
