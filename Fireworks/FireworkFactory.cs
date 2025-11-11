@@ -9,9 +9,9 @@ namespace Fireworks
 {
     public static class FireworkFactory
     {
-        public static IFirework CreateFirework(int width, int height, Colour colour)
+        public static IFirework CreateFirework(int width, int height, Colour colour, IShape shape)
         {
-            ExplosionPattern pattern = new ExplosionPattern();
+            ShapeExplosionPattern pattern = new ShapeExplosionPattern(shape);
             return new Firework(width, height, colour, pattern);
         }
 

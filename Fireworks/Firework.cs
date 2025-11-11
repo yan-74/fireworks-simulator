@@ -29,7 +29,6 @@ namespace Fireworks
             _width = width;
             _height = height;
             _colour = colour;
-            //LIFESPAN SHOULD BE RANDOM
             _explosionPattern = explosionPattern;
 
             _particlesNotCreated = true;
@@ -80,7 +79,7 @@ namespace Fireworks
                     Exploded = true;
                     for (int i = 0; i < _explosionPattern.NumberOfParticles; i++)
                     {
-                        IParticle explosionParticle = ParticleFactory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, _colour, _rand.Next(25, 60));
+                        IParticle explosionParticle = ParticleFactory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, _colour, _explosionPattern.ExplosionLifespan);
                         Particles.Add(explosionParticle);
                         explosionParticle.ApplyGravity();
                         explosionParticle.ApplyVelocity(Launcher.Velocity + _explosionPattern.ExplosionVelocity);
