@@ -18,7 +18,6 @@ namespace Fireworks
         private int _width;
         private int _height;
         private Colour _colour;
-        private int _lifespan;
         private IExplosionPattern _explosionPattern;
 
         private bool _particlesNotCreated;
@@ -31,17 +30,16 @@ namespace Fireworks
             _height = height;
             _colour = colour;
             //LIFESPAN SHOULD BE RANDOM
-            _lifespan = _rand.Next(10, 55);
             _explosionPattern = explosionPattern;
 
             _particlesNotCreated = true;
 
             Exploded = false;
-            Launcher = ParticleFactory.CreateParticle(_rand.Next(0, width+1), height, _colour, _lifespan);
+            Launcher = ParticleFactory.CreateParticle(_rand.Next(0, width+1), height, _colour, explosionPattern.ExplosionLifespan);
             Particles = new List<IParticle>();
         }
 
-        public Firework(int width, int height, float x, float y, Colour colour, int lifespan, IExplosionPattern explosionPattern)
+        public Firework(int width, int height, float x, float y, Colour colour, IExplosionPattern explosionPattern)
         {
             if(width <= 0 || height <= 0)
             {
@@ -58,13 +56,12 @@ namespace Fireworks
             _width = width;
             _height = height;
             _colour = colour;
-            _lifespan = lifespan;
             _explosionPattern = explosionPattern;
 
             _particlesNotCreated = true;
 
             Exploded = false;
-            Launcher = ParticleFactory.CreateParticle(x, y, colour, lifespan);
+            Launcher = ParticleFactory.CreateParticle(x, y, colour, explosionPattern.ExplosionLifespan);
             Particles = new List<IParticle>();
         }
 

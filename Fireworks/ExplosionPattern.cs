@@ -30,5 +30,12 @@ namespace Fireworks
                 return new Vector(0, (float)_random.NextDouble() * 5 - 13); 
             } 
         }
+        public int ExplosionLifespan
+        {
+            get
+            {
+                return _random.Next(10, 55);
+            }
+        }
     }
 }
