@@ -36,7 +36,11 @@ namespace Fireworks
                 float Y = _shape.Vertices[_counter].Y;
                 float randomValue = (float)_random.NextDouble() * 2 - 1;
                 _counter++;
-                return new Vector(X + randomValue, Y + randomValue);
+
+                float jitterX = (float)(_random.NextDouble() * 0.2f - 0.1f);
+                float jitterY = (float)(_random.NextDouble() * 0.2f - 0.1f);
+
+                return new Vector(X + randomValue + jitterX, Y + randomValue + jitterY);
             }
         }
 
