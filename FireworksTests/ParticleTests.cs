@@ -56,7 +56,7 @@ namespace Fireworks.Tests
         {
             Particle test = new Particle(200, 200, _color, 10);
             test.ApplyGravity();
-            Assert.AreEqual(new Vector(0, 0.75f), test.Acceleration);
+            Assert.AreEqual(new Vector(0, 0.20f), test.Acceleration);
         }
         [TestMethod()]
         public void ApplyVelocityTest()
@@ -73,20 +73,20 @@ namespace Fireworks.Tests
         {
             //Position (200, 200)
             Particle test = new Particle(200, 200, _color, 10);
-            //Acceleration = 0.75f
+            //Acceleration = 0.20f
             test.ApplyGravity();
-            //Velocity = 4.25f
-            test.ApplyVelocity(new Vector(0, 4.25f));
-            //Position (200, 204.25f)
+            //Velocity = 4.80f
+            test.ApplyVelocity(new Vector(0, 4.80f));
+            //Position (200, 204.80f)
             //Velocity 5.0f
-            //Circle = (200, 204.8f, 2.0f, colour)
+            //Circle = (200, 204.80f, 2.0f, colour)
             test.Update();
 
-            Assert.AreEqual(new Vector(200, 204.25f), test.Position);
+            Assert.AreEqual(new Vector(200, 204.80f), test.Position);
             Assert.AreEqual(new Vector(0, 5.0f), test.Velocity);
 
             Assert.AreEqual(200, test.Circle.Center.X);
-            Assert.AreEqual(204.25f, test.Circle.Center.Y);
+            Assert.AreEqual(204.80f, test.Circle.Center.Y);
         }
     }
 }
