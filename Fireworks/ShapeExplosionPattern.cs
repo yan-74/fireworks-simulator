@@ -28,13 +28,13 @@ namespace Fireworks
         {
             get
             {
-                if (_counter > _shape.Vertices.Count)
+                if (_counter >= _shape.Vertices.Count)
                 {
                     _counter = 0;
                 }
                 float X = _shape.Vertices[_counter].X;
                 float Y = _shape.Vertices[_counter].Y;
-                float randomValue = (float)_random.NextDouble() * 1 - 1;
+                float randomValue = (float)_random.NextDouble() * 2 - 1;
                 _counter++;
                 return new Vector(X + randomValue, Y + randomValue);
             }
