@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ShapeLibrary
 {
-    internal interface IParallelogram : IShape
+    public interface IParallelogram : IShape
     {
         /// <summary>
         /// The x coord of the upper left corner of the parallelogram

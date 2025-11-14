@@ -17,5 +17,9 @@ namespace ShapeLibrary
         {
             return new Rectangle(x, y, width, height, colour);
         }
+        public static IParallelogram CreateParallelogram(float x, float y, float angle, float width, float height, Colour colour)
+        {
+            return new Parallelogram(x, y, angle, width, height, colour);
+        }
     }
 }
