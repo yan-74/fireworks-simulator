@@ -62,12 +62,13 @@ public class FireworksSimulator : Game
 
     protected override void Update(GameTime gameTime)
     {
+        Colour fireworkColor = new Colour(_rand.Next(0, 256), _rand.Next(0, 256), _rand.Next(0, 256));
+
         if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
             Exit();
 
         if (_customKeyboard.IsKeyClicked(Keys.R))
         {
-            Colour fireworkColor = new Colour(_rand.Next(0, 256), _rand.Next(0, 256), _rand.Next(0, 256));
             IShape r = ShapesFactory.CreateRectangle(5, 5, 1, 1, fireworkColor);
             IFirework f = FireworkFactory.CreateFirework(_screen.Width, _screen.Height, fireworkColor, r);
             _fireworkEnvironment.AddFirework(f);
@@ -75,8 +76,14 @@ public class FireworksSimulator : Game
         
         if (_customKeyboard.IsKeyClicked(Keys.C))
         {
-            Colour fireworkColor = new Colour(_rand.Next(0, 256), _rand.Next(0, 256), _rand.Next(0, 256));
             IShape c = ShapesFactory.CreateCircle(5, 5, 5, fireworkColor);
+            IFirework f = FireworkFactory.CreateFirework(_screen.Width, _screen.Height, fireworkColor, c);
+            _fireworkEnvironment.AddFirework(f);
+        }
+
+        if (_customKeyboard.IsKeyClicked(Keys.H))
+        {
+            IShape c = ShapesFactory.CreateParallelogram(5, 5, 45, 5, 5, fireworkColor);
             IFirework f = FireworkFactory.CreateFirework(_screen.Width, _screen.Height, fireworkColor, c);
             _fireworkEnvironment.AddFirework(f);
         }
