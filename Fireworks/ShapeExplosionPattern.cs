@@ -37,10 +37,7 @@ namespace Fireworks
                 float randomValue = (float)_random.NextDouble() * 2 - 1;
                 _counter++;
 
-                float jitterX = (float)(_random.NextDouble() * 0.2f - 0.1f);
-                float jitterY = (float)(_random.NextDouble() * 0.2f - 0.1f);
-
-                return new Vector(X + randomValue + jitterX, Y + randomValue + jitterY);
+                return new Vector(X + randomValue, Y + randomValue);
             }
         }
 
