@@ -69,21 +69,21 @@ public class FireworksSimulator : Game
 
         if (_customKeyboard.IsKeyClicked(Keys.R))
         {
-            IShape r = ShapesFactory.CreateRectangle(5, 5, 1, 1, fireworkColor);
+            IShape r = ShapesFactory.CreateRectangle(0, 0, 5, 5, fireworkColor);
             IFirework f = FireworkFactory.CreateFirework(_screen.Width, _screen.Height, fireworkColor, r);
             _fireworkEnvironment.AddFirework(f);
         }
         
         if (_customKeyboard.IsKeyClicked(Keys.C))
         {
-            IShape c = ShapesFactory.CreateCircle(5, 5, 5, fireworkColor);
+            IShape c = ShapesFactory.CreateCircle(0, 0, 2, fireworkColor);
             IFirework f = FireworkFactory.CreateFirework(_screen.Width, _screen.Height, fireworkColor, c);
             _fireworkEnvironment.AddFirework(f);
         }
 
         if (_customKeyboard.IsKeyClicked(Keys.H))
         {
-            IShape c = ShapesFactory.CreateParallelogram(5, 5, 45, 5, 5, fireworkColor);
+            IShape c = ShapesFactory.CreateParallelogram(0, 0, 45, 5, 5, fireworkColor);
             IFirework f = FireworkFactory.CreateFirework(_screen.Width, _screen.Height, fireworkColor, c);
             _fireworkEnvironment.AddFirework(f);
         }
