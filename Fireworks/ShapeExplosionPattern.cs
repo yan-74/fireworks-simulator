@@ -15,6 +15,10 @@ namespace Fireworks
         private int _counter = 0;
         public ShapeExplosionPattern(IShape shape)
         {
+            if (shape==null)
+            {
+                throw new ArgumentNullException("Shape must not be null");
+            }
             _shape = shape;
         }
         public int NumberOfParticles
