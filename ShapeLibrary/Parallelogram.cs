@@ -36,9 +36,13 @@ namespace ShapeLibrary
 
         public Parallelogram(float x, float y, float angle, float sideWidth, float sideHeight, Colour colour)
         {
+            if (angle < 0 || sideWidth < 0 || sideHeight < 0)
+            {
+                throw new ArgumentException("Angle, sideWidth or sideHeight cannot be less than 0");
+            }
             X = x;
             Y = y;
-            Angle = angle;
+            Angle = angle * (float)(Math.PI/180);
             SideWidth = sideWidth;
             SideHeight = sideHeight;
             Colour = colour;
