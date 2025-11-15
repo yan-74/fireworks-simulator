@@ -88,6 +88,16 @@ public class FireworksSimulator : Game
             _fireworkEnvironment.AddFirework(f);
         }
 
+        //needs custom explosion pattern to have the same launch velocity
+        if (_customKeyboard.IsKeyClicked(Keys.L))
+        {
+            IShape c = ShapesFactory.CreateCircle(0, 0, 2, fireworkColor);
+            IFirework f1 = FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, 0, _screen.Height, fireworkColor, 30, c);
+            IFirework f2 = FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, _screen.Width, _screen.Height, fireworkColor, 30, c);
+            _fireworkEnvironment.AddFirework(f1);
+            _fireworkEnvironment.AddFirework(f2);
+        }
+
         base.Update(gameTime);
         _customKeyboard.Update();
         _fireworkEnvironment.Update();
