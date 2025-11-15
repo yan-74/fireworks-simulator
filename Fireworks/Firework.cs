@@ -26,6 +26,10 @@ namespace Fireworks
 
         public Firework(int width, int height, Colour colour, IExplosionPattern explosionPattern)
         {
+            if (width <= 0 || height <= 0)
+            {
+                throw new ArgumentException("Width and Height must be greater than 0");
+            }
             _width = width;
             _height = height;
             _colour = colour;
@@ -38,7 +42,7 @@ namespace Fireworks
             Particles = new List<IParticle>();
         }
 
-        public Firework(int width, int height, float x, float y, Colour colour, IExplosionPattern explosionPattern)
+        public Firework(int width, int height, float x, float y, Colour colour, int lifespan, IExplosionPattern explosionPattern)
         {
             if(width <= 0 || height <= 0)
             {
@@ -60,7 +64,7 @@ namespace Fireworks
             _particlesNotCreated = true;
 
             Exploded = false;
-            Launcher = ParticleFactory.CreateParticle(x, y, colour, explosionPattern.ExplosionLifespan);
+            Launcher = ParticleFactory.CreateParticle(x, y, colour, lifespan);
             Particles = new List<IParticle>();
         }
 
