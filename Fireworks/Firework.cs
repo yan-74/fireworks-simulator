@@ -42,7 +42,7 @@ namespace Fireworks
             Particles = new List<IParticle>();
         }
 
-        public Firework(int width, int height, float x, float y, Colour colour, int lifespan, IExplosionPattern explosionPattern)
+        public Firework(int width, int height, float x, float y, Colour colour, IExplosionPattern explosionPattern)
         {
             if(width <= 0 || height <= 0)
             {
@@ -64,7 +64,7 @@ namespace Fireworks
             _particlesNotCreated = true;
 
             Exploded = false;
-            Launcher = ParticleFactory.CreateParticle(x, y, colour, lifespan);
+            Launcher = ParticleFactory.CreateParticle(x, y, colour, explosionPattern.ExplosionLifespan);
             Particles = new List<IParticle>();
         }
 
