@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 
@@ -15,14 +16,32 @@ namespace Fireworks
         private bool _secondGroupLaunched = false;
         private bool _thirdGroupLaunched = false;
 
+        //list for each group
+        private List<IFirework> _group1 = new();
+        private List<IFirework> _group2 = new();
+        private List<IFirework> _group3 = new();
+
         public FireworkEnvironment() {
             Fireworks = new List<IFirework>();
         }
 
-        //launch fireworks immediately if not part of the fireworks display
-        public void AddFirework(IFirework f, bool regularLaunch)
+        public void AddFirework(IFirework f, bool regularLaunch, int group = 0)
         {
+            //add firework to corresponding group
+            switch (group)
+            {
+                case 1: 
+                    _group1.Add(f); 
+                    break;
+                case 2: 
+                    _group2.Add(f); 
+                    break;
+                case 3: 
+                    _group3.Add(f); 
+                    break;
+            }
             Fireworks.Add(f);
+            //launch fireworks immediately if not part of the fireworks display
             if (regularLaunch)
             {
                 f.Launch();
@@ -37,13 +56,19 @@ namespace Fireworks
             //second group launches after 1 second of time elapsed
             if (!_secondGroupLaunched && _totalTime >= 1f)
             {
-                LaunchFireworks(6, 8);
+                foreach (IFirework f in _group2)
+                {
+                    f.Launch();
+                }
                 _secondGroupLaunched = true;
             }
             //third group launches after 2 seconds of time elapsed
             if (!_thirdGroupLaunched && _totalTime >= 2f)
             {
-                LaunchFireworks(9, 11);
+                foreach (IFirework f in _group3)
+                {
+                    f.Launch();
+                }
                 _thirdGroupLaunched = true;
             }
 
@@ -53,7 +78,7 @@ namespace Fireworks
             }
         }
 
-        private void LaunchFireworks(int start, int end)
+        /*private void LaunchFireworks(int start, int end)
         {
             for (int i = start; i <= end; i++)
             {
@@ -64,13 +89,16 @@ namespace Fireworks
                     Fireworks[i].Launch();
                 }
             }
-        }
+        }*/
 
         public void Clear()
         {
             if(Fireworks.Count > 50)
             {
                 Fireworks.Clear();
+                _group1.Clear();
+                _group2.Clear();
+                _group3.Clear();
             }
         }
 

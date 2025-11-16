@@ -96,46 +96,43 @@ public class FireworksSimulator : Game
             _fireworkEnvironment.Reset();
 
             //Group 1: regular fireworks that go up
-            IFirework f1 = FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, 0, _screen.Height, fireworkColor, new Vector(0, -9), 30);
-            IFirework f2 = FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, _screen.Width, _screen.Height, fireworkColor, new Vector(0, -9), 30);
-            IFirework f3 = FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, screenSplit, _screen.Height, fireworkColor, new Vector(0, -11), 45);
-            IFirework f4 = FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, _screen.Width-screenSplit, _screen.Height, fireworkColor, new Vector(0, -11), 45);
-            IFirework f5 = FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, screenSplit*2, _screen.Height, fireworkColor, new Vector(0, -13), 60);
-            IFirework f6 = FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, _screen.Width - screenSplit*2, _screen.Height, fireworkColor, new Vector(0, -13), 60);
-            
+            IFirework[] group1 = {
+                FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, 0, _screen.Height, fireworkColor, new Vector(0, -9), 30),
+                FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, _screen.Width, _screen.Height, fireworkColor, new Vector(0, -9), 30),
+                FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, screenSplit, _screen.Height, fireworkColor, new Vector(0, -11), 45),
+                FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, _screen.Width - screenSplit, _screen.Height, fireworkColor, new Vector(0, -11), 45),
+                FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, screenSplit * 2, _screen.Height, fireworkColor, new Vector(0, -13), 60),
+                FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, _screen.Width - screenSplit * 2, _screen.Height, fireworkColor, new Vector(0, -13), 60),
+            };
+
             //Group 2: fireworks that launch to the left
-            IFirework f7 = FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, 0, _screen.Height, fireworkColor, new Vector(2, -9), 30);
-            IFirework f8 = FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, screenSplit, _screen.Height, fireworkColor, new Vector(4, -9), 30);
-            IFirework f9 = FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, screenSplit * 2, _screen.Height, fireworkColor, new Vector(6, -9), 45);
+            IFirework[] group2 =
+            {
+                FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, 0, _screen.Height, fireworkColor, new Vector(2, -9), 30),
+                FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, screenSplit, _screen.Height, fireworkColor, new Vector(4, -9), 30),
+                FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, screenSplit * 2, _screen.Height, fireworkColor, new Vector(6, -9), 45)
+            };
 
             //Group 3: fireworks that launch to the right
-            IFirework f10 = FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, _screen.Width, _screen.Height, fireworkColor, new Vector(-2, -9), 30);
-            IFirework f11 = FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, _screen.Width - screenSplit, _screen.Height, fireworkColor, new Vector(-4, -9), 30);
-            IFirework f12 = FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, _screen.Width - screenSplit * 2, _screen.Height, fireworkColor, new Vector(-6, -9), 45);
-
-
-            _fireworkEnvironment.AddFirework(f1, false);
-            _fireworkEnvironment.AddFirework(f2, false);
-            _fireworkEnvironment.AddFirework(f3, false);
-            _fireworkEnvironment.AddFirework(f4, false);
-            _fireworkEnvironment.AddFirework(f5, false);
-            _fireworkEnvironment.AddFirework(f6, false);
-
-            _fireworkEnvironment.AddFirework(f7, false);
-            _fireworkEnvironment.AddFirework(f8, false);
-            _fireworkEnvironment.AddFirework(f9, false);
-
-            _fireworkEnvironment.AddFirework(f10, false);
-            _fireworkEnvironment.AddFirework(f11, false);
-            _fireworkEnvironment.AddFirework(f12, false);
+            IFirework[] group3 = {
+                FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, _screen.Width, _screen.Height, fireworkColor, new Vector(-2, -9), 30),
+                FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, _screen.Width - screenSplit, _screen.Height, fireworkColor, new Vector(-4, -9), 30),
+                FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, _screen.Width - screenSplit * 2, _screen.Height, fireworkColor, new Vector(-6, -9), 45)
+            };
 
             //launch group 1 immediately, the others update after a delay in fireworksEnvironment
-            f1.Launch();
-            f2.Launch();
-            f3.Launch();
-            f4.Launch();
-            f5.Launch();
-            f6.Launch();
+            foreach (var firework in group1)
+            {
+                _fireworkEnvironment.AddFirework(firework, true, 1);
+            }
+            foreach (var firework in group2)
+            {
+                _fireworkEnvironment.AddFirework(firework, false, 2);
+            }
+            foreach (var firework in group3)
+            {
+                _fireworkEnvironment.AddFirework(firework, false, 3);
+            }
         }
 
         base.Update(gameTime);
