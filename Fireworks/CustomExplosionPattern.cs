@@ -15,6 +15,14 @@ namespace Fireworks
 
         public CustomExplosionPattern(Vector launch, int lifespan)
         {
+            if (launch.X <= 0 && launch.Y <= 0)
+            {
+                throw new ArgumentException("launch vector must be larger than 0");
+            }
+            if (lifespan <= 0)
+            {
+                throw new ArgumentException("lifespan must be larger than 0");
+            }
             _launch = launch;
             _lifespan = lifespan;
         }

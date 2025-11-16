@@ -26,7 +26,7 @@ namespace Fireworks.Tests
         public void FireworkConstructorTest()
         {
             IExplosionPattern pattern = new DummyExplosionPattern();
-            Firework test = new Firework(640, 480, 100, 200, _color, 30, pattern);
+            Firework test = new Firework(640, 480, 100, 200, _color, pattern);
             Assert.AreEqual(100f, test.Launcher.Position.X);
             Assert.AreEqual(200f, test.Launcher.Position.Y);
             Assert.AreEqual(false, test.Exploded);
@@ -37,11 +37,11 @@ namespace Fireworks.Tests
         {
             IExplosionPattern pattern = new DummyExplosionPattern();
             //negative width/height
-            Assert.ThrowsException<ArgumentException>(() => new Firework(640, -480, 100f, 200f, _color, 30, pattern));
+            Assert.ThrowsException<ArgumentException>(() => new Firework(640, -480, 100f, 200f, _color, pattern));
             //negative x value
-            Assert.ThrowsException<ArgumentException>(() => new Firework(640, 480, -100f, 200f, _color, 30, pattern));
+            Assert.ThrowsException<ArgumentException>(() => new Firework(640, 480, -100f, 200f, _color, pattern));
             //y value out of bounds
-            Assert.ThrowsException<ArgumentException>(() => new Firework(640, 480, 100f, 700f, _color, 30, pattern));
+            Assert.ThrowsException<ArgumentException>(() => new Firework(640, 480, 100f, 700f, _color, pattern));
         }
         [TestMethod()]
         public void LaunchTest()
@@ -62,6 +62,7 @@ namespace Fireworks.Tests
         {
             IExplosionPattern pattern = new DummyExplosionPattern();
             Firework test = new Firework(100, 200, _color, pattern);
+            test.Launch();
             test.Update();
             test.Update();
             test.Update();
@@ -72,6 +73,7 @@ namespace Fireworks.Tests
         {
             IExplosionPattern pattern = new DummyExplosionPattern();
             Firework test = new Firework(100, 200, _color, pattern);
+            test.Launch();
             test.Update();
             test.Update();
             test.Update();
@@ -83,6 +85,8 @@ namespace Fireworks.Tests
         {
             IExplosionPattern pattern = new DummyExplosionPattern();
             Firework test = new Firework(100, 200, _color, pattern);
+            test.Launch();
+
             test.Update();
             //particles are created
             test.Update();
