@@ -71,27 +71,31 @@ public class FireworksSimulator : Game
         {
             IShape r = ShapesFactory.CreateRectangle(0, 0, 5, 5, fireworkColor);
             IFirework f = FireworkFactory.CreateFirework(_screen.Width, _screen.Height, fireworkColor, r);
-            _fireworkEnvironment.AddFirework(f);
+            _fireworkEnvironment.AddFirework(f, true);
         }
         
         if (_customKeyboard.IsKeyClicked(Keys.C))
         {
             IShape c = ShapesFactory.CreateCircle(0, 0, 2, fireworkColor);
             IFirework f = FireworkFactory.CreateFirework(_screen.Width, _screen.Height, fireworkColor, c);
-            _fireworkEnvironment.AddFirework(f);
+            _fireworkEnvironment.AddFirework(f, true);
         }
 
         if (_customKeyboard.IsKeyClicked(Keys.H))
         {
             IShape p = ShapesFactory.CreateParallelogram(0, 0, 45, 5, 5, fireworkColor);
             IFirework f = FireworkFactory.CreateFirework(_screen.Width, _screen.Height, fireworkColor, p);
-            _fireworkEnvironment.AddFirework(f);
+            _fireworkEnvironment.AddFirework(f, true);
         }
 
         //needs custom explosion pattern to have the same launch velocity
         if (_customKeyboard.IsKeyClicked(Keys.L))
         {
             int screenSplit = _screen.Width / 5;
+            //reset game time in environment
+            _fireworkEnvironment.Reset();
+
+            //Group 1: regular fireworks that go up
             IFirework f1 = FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, 0, _screen.Height, fireworkColor, new Vector(0, -9), 30);
             IFirework f2 = FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, _screen.Width, _screen.Height, fireworkColor, new Vector(0, -9), 30);
             IFirework f3 = FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, screenSplit, _screen.Height, fireworkColor, new Vector(0, -11), 45);
@@ -99,34 +103,48 @@ public class FireworksSimulator : Game
             IFirework f5 = FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, screenSplit*2, _screen.Height, fireworkColor, new Vector(0, -13), 60);
             IFirework f6 = FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, _screen.Width - screenSplit*2, _screen.Height, fireworkColor, new Vector(0, -13), 60);
             
-            IFirework f7 = FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, 0, _screen.Height, fireworkColor, new Vector(2, -7), 15);
+            //Group 2: fireworks that launch to the left
+            IFirework f7 = FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, 0, _screen.Height, fireworkColor, new Vector(2, -9), 30);
             IFirework f8 = FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, screenSplit, _screen.Height, fireworkColor, new Vector(4, -9), 30);
             IFirework f9 = FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, screenSplit * 2, _screen.Height, fireworkColor, new Vector(6, -9), 45);
 
-            IFirework f10 = FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, _screen.Width, _screen.Height, fireworkColor, new Vector(-2, -7), 15);
+            //Group 3: fireworks that launch to the right
+            IFirework f10 = FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, _screen.Width, _screen.Height, fireworkColor, new Vector(-2, -9), 30);
             IFirework f11 = FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, _screen.Width - screenSplit, _screen.Height, fireworkColor, new Vector(-4, -9), 30);
             IFirework f12 = FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, _screen.Width - screenSplit * 2, _screen.Height, fireworkColor, new Vector(-6, -9), 45);
 
 
-            _fireworkEnvironment.AddFirework(f1);
-            _fireworkEnvironment.AddFirework(f2);
-            _fireworkEnvironment.AddFirework(f3);
-            _fireworkEnvironment.AddFirework(f4);
-            _fireworkEnvironment.AddFirework(f5);
-            _fireworkEnvironment.AddFirework(f6);
+            _fireworkEnvironment.AddFirework(f1, false);
+            _fireworkEnvironment.AddFirework(f2, false);
+            _fireworkEnvironment.AddFirework(f3, false);
+            _fireworkEnvironment.AddFirework(f4, false);
+            _fireworkEnvironment.AddFirework(f5, false);
+            _fireworkEnvironment.AddFirework(f6, false);
 
-            _fireworkEnvironment.AddFirework(f7);
-            _fireworkEnvironment.AddFirework(f8);
-            _fireworkEnvironment.AddFirework(f9);
+            _fireworkEnvironment.AddFirework(f7, false);
+            _fireworkEnvironment.AddFirework(f8, false);
+            _fireworkEnvironment.AddFirework(f9, false);
 
-            _fireworkEnvironment.AddFirework(f10);
-            _fireworkEnvironment.AddFirework(f11);
-            _fireworkEnvironment.AddFirework(f12);
+            _fireworkEnvironment.AddFirework(f10, false);
+            _fireworkEnvironment.AddFirework(f11, false);
+            _fireworkEnvironment.AddFirework(f12, false);
+
+            //launch group 1 immediately, the others update after a delay in fireworksEnvironment
+            f1.Launch();
+            f2.Launch();
+            f3.Launch();
+            f4.Launch();
+            f5.Launch();
+            f6.Launch();
         }
 
         base.Update(gameTime);
         _customKeyboard.Update();
-        _fireworkEnvironment.Update();
+
+        //https://docs.monogame.net/api/Microsoft.Xna.Framework.GameTime.html#Microsoft_Xna_Framework_GameTime_ElapsedGameTime
+        //game time logic taken from: https://community.monogame.net/t/gametime/17280 
+        
+        _fireworkEnvironment.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
         _fireworkEnvironment.Clear();
     }
 

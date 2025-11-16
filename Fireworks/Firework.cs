@@ -21,6 +21,7 @@ namespace Fireworks
         private IExplosionPattern _explosionPattern;
 
         private bool _particlesNotCreated;
+        private bool _hasLaunched = false;
 
         private Random _rand = new Random();
 
@@ -70,43 +71,52 @@ namespace Fireworks
 
         public void Launch()
         {
-            Launcher.ApplyGravity();
-            Launcher.ApplyVelocity(_explosionPattern.LaunchVelocity);
+            if (!_hasLaunched)
+            {
+                _hasLaunched = true;
+                Launcher.ApplyGravity();
+                Launcher.ApplyVelocity(_explosionPattern.LaunchVelocity);
+            }
         }
 
         public void Update()
         {
-            if (Launcher.Done)
+            //only update firework if it has launched (for fireworks that are created but delayed before they launch)
+            if (_hasLaunched)
             {
-                //explode for the first time, creating and launching particles
-                if (_particlesNotCreated) {
-                    Exploded = true;
-                    for (int i = 0; i < _explosionPattern.NumberOfParticles; i++)
+                if (Launcher.Done)
+                {
+                    //explode for the first time, creating and launching particles
+                    if (_particlesNotCreated)
                     {
-                        IParticle explosionParticle = ParticleFactory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, _colour, _explosionPattern.ExplosionLifespan);
-                        Particles.Add(explosionParticle);
-                        explosionParticle.ApplyGravity();
-                        explosionParticle.ApplyVelocity(Launcher.Velocity + _explosionPattern.ExplosionVelocity);
+                        Exploded = true;
+                        for (int i = 0; i < _explosionPattern.NumberOfParticles; i++)
+                        {
+                            IParticle explosionParticle = ParticleFactory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, _colour, _explosionPattern.ExplosionLifespan);
+                            Particles.Add(explosionParticle);
+                            explosionParticle.ApplyGravity();
+                            explosionParticle.ApplyVelocity(Launcher.Velocity + _explosionPattern.ExplosionVelocity);
+                        }
+                        _particlesNotCreated = false;
                     }
-                    _particlesNotCreated = false;
+                    //update exploded particles
+                    else
+                    {
+                        for (int i = 0; i < Particles.Count; i++)
+                        {
+                            IParticle particle = Particles[i];
+                            if (particle.Done)
+                            {
+                                Particles.Remove(particle);
+                            }
+                            particle.Update();
+                        }
+                    }
                 }
-                //update exploded particles
                 else
                 {
-                    for(int i=0; i<Particles.Count; i++)
-                    {
-                        IParticle particle = Particles[i];
-                        if (particle.Done)
-                        {
-                            Particles.Remove(particle);
-                        }
-                        particle.Update();
-                    }
+                    Launcher.Update();
                 }
-            }
-            else
-            {
-                Launcher.Update();
             }
         }
     }
