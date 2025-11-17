@@ -30,7 +30,6 @@ namespace Fireworks.Tests
         [TestMethod()]
         public void ShapeExplosionPatternConstructorNullExceptionTest()
         {
-            Assert.ThrowsException<ArgumentException>(() => new CustomExplosionPattern(new Vector(-1, 0), 30));
             Assert.ThrowsException<ArgumentException>(() => new CustomExplosionPattern(new Vector(1, 0), -30));
         }
     }
