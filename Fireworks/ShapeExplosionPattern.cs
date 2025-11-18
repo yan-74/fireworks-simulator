@@ -15,6 +15,10 @@ namespace Fireworks
         private int _counter = 0;
         public ShapeExplosionPattern(IShape shape)
         {
+            if (shape==null)
+            {
+                throw new ArgumentNullException("Shape must not be null");
+            }
             _shape = shape;
         }
         public int NumberOfParticles
@@ -32,15 +36,18 @@ namespace Fireworks
                 {
                     _counter = 0;
                 }
-                float X = _shape.Vertices[_counter].X;
-                float Y = _shape.Vertices[_counter].Y;
-                float randomValue = (float)_random.NextDouble() * 2 - 1;
+                //save vertice as a new object because counter will be updated
+                Vector vertice = new Vector(_shape.Vertices[_counter]);
+
+                float magnitude = Vector.Magnitude(vertice);
+                float randMagnitude = magnitude * 0.2f;
+
+                //technically its (randMagnitude - 0) + 0, min 0 max randMagnitude
+                Vector randomValue = new Vector((float)_random.NextDouble() * randMagnitude,
+                                                (float)_random.NextDouble() * randMagnitude);
                 _counter++;
 
-                float jitterX = (float)(_random.NextDouble() * 0.2f - 0.1f);
-                float jitterY = (float)(_random.NextDouble() * 0.2f - 0.1f);
-
-                return new Vector(X + randomValue + jitterX, Y + randomValue + jitterY);
+                return new Vector(vertice + randomValue);
             }
         }
 

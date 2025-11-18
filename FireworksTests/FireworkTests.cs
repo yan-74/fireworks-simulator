@@ -14,6 +14,7 @@ namespace Fireworks.Tests
         public int NumberOfParticles { get; set; } = 60;
         public Vector ExplosionVelocity { get; set; } = new Vector(-2f, -2f);
         public Vector LaunchVelocity { get; set; } = new Vector(0, -10);
+        public int ExplosionLifespan { get; set; } = 2;
     }
 
     [TestClass()]
@@ -25,7 +26,7 @@ namespace Fireworks.Tests
         public void FireworkConstructorTest()
         {
             IExplosionPattern pattern = new DummyExplosionPattern();
-            Firework test = new Firework(640, 480, 100f, 200f, _color, 30, pattern);
+            Firework test = new Firework(640, 480, 100, 200, _color, pattern);
             Assert.AreEqual(100f, test.Launcher.Position.X);
             Assert.AreEqual(200f, test.Launcher.Position.Y);
             Assert.AreEqual(false, test.Exploded);
@@ -36,17 +37,17 @@ namespace Fireworks.Tests
         {
             IExplosionPattern pattern = new DummyExplosionPattern();
             //negative width/height
-            Assert.ThrowsException<ArgumentException>(() => new Firework(640, -480, 100f, 200f, _color, 30, pattern));
+            Assert.ThrowsException<ArgumentException>(() => new Firework(640, -480, 100f, 200f, _color, pattern));
             //negative x value
-            Assert.ThrowsException<ArgumentException>(() => new Firework(640, 480, -100f, 200f, _color, 30, pattern));
+            Assert.ThrowsException<ArgumentException>(() => new Firework(640, 480, -100f, 200f, _color, pattern));
             //y value out of bounds
-            Assert.ThrowsException<ArgumentException>(() => new Firework(640, 480, 100f, 700f, _color, 30, pattern));
+            Assert.ThrowsException<ArgumentException>(() => new Firework(640, 480, 100f, 700f, _color, pattern));
         }
         [TestMethod()]
         public void LaunchTest()
         {
             IExplosionPattern pattern = new DummyExplosionPattern();
-            Firework test = new Firework(640, 480, 100f, 200f, _color, 30, pattern);
+            Firework test = new Firework(100, 200, _color, pattern);
             Vector before = test.Launcher.Velocity;
             test.Launch();
 
@@ -60,7 +61,8 @@ namespace Fireworks.Tests
         public void LauncherDoneTest()
         {
             IExplosionPattern pattern = new DummyExplosionPattern();
-            Firework test = new Firework(640, 480, 100f, 200f, _color, 2, pattern);
+            Firework test = new Firework(100, 200, _color, pattern);
+            test.Launch();
             test.Update();
             test.Update();
             test.Update();
@@ -70,7 +72,9 @@ namespace Fireworks.Tests
         public void ExplosionParticlesCreatedTest()
         {
             IExplosionPattern pattern = new DummyExplosionPattern();
-            Firework test = new Firework(640, 480, 100f, 200f, _color, 1, pattern);
+            Firework test = new Firework(100, 200, _color, pattern);
+            test.Launch();
+            test.Update();
             test.Update();
             test.Update();
             Assert.AreEqual(pattern.NumberOfParticles, test.Particles.Count);
@@ -80,7 +84,9 @@ namespace Fireworks.Tests
         public void ExplosionParticlesUpdatedTest()
         {
             IExplosionPattern pattern = new DummyExplosionPattern();
-            Firework test = new Firework(640, 480, 100f, 200f, _color, 1, pattern);
+            Firework test = new Firework(100, 200, _color, pattern);
+            test.Launch();
+
             test.Update();
             //particles are created
             test.Update();

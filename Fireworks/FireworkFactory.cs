@@ -15,9 +15,10 @@ namespace Fireworks
             return new Firework(width, height, colour, pattern);
         }
 
-        /*public static IFirework CreateOtherFirework(float j)
+        public static IFirework CreateCustomFirework(int width, int height, float x, float y, Colour colour, Vector launch, int lifespan)
         {
-            return;
-        }*/
+            CustomExplosionPattern pattern = new CustomExplosionPattern(launch, lifespan);
+            return new Firework(width, height, x, y, colour, pattern);
+        }
     }
 }

@@ -27,3 +27,15 @@ then run it by typing dotnet run --project FireworksSimulator
 - Unzip the file, then extract the contents of game.tar by going into a terminal and typing: tar -xvf game.tar
 
 - Double click FireworksSimulator.exe to start the application
+
+## Using the Simulator:
+
+- Press the Space key to launch a firework in a random position
+
+- Press the R key to launch a firework in the shape of a square
+
+- Press the C key to launch a firework in the shape of a circle
+
+- Press the H key to launch a firework in the shape of a parallelogram
+
+- Press the L key to launch a firework display

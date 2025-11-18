@@ -62,28 +62,86 @@ public class FireworksSimulator : Game
 
     protected override void Update(GameTime gameTime)
     {
+        Colour fireworkColor = new Colour(_rand.Next(0, 256), _rand.Next(0, 256), _rand.Next(0, 256));
+
         if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
             Exit();
 
         if (_customKeyboard.IsKeyClicked(Keys.R))
         {
-            Colour fireworkColor = new Colour(_rand.Next(0, 256), _rand.Next(0, 256), _rand.Next(0, 256));
-            IShape r = ShapesFactory.CreateRectangle(5, 5, 1, 1, fireworkColor);
+            IShape r = ShapesFactory.CreateRectangle(0, 0, 5, 5, fireworkColor);
             IFirework f = FireworkFactory.CreateFirework(_screen.Width, _screen.Height, fireworkColor, r);
-            _fireworkEnvironment.AddFirework(f);
+            _fireworkEnvironment.AddFirework(f, true);
         }
         
         if (_customKeyboard.IsKeyClicked(Keys.C))
         {
-            Colour fireworkColor = new Colour(_rand.Next(0, 256), _rand.Next(0, 256), _rand.Next(0, 256));
-            IShape c = ShapesFactory.CreateCircle(5, 5, 5, fireworkColor);
+            IShape c = ShapesFactory.CreateCircle(0, 0, 2, fireworkColor);
             IFirework f = FireworkFactory.CreateFirework(_screen.Width, _screen.Height, fireworkColor, c);
-            _fireworkEnvironment.AddFirework(f);
+            _fireworkEnvironment.AddFirework(f, true);
+        }
+
+        if (_customKeyboard.IsKeyClicked(Keys.H))
+        {
+            IShape p = ShapesFactory.CreateParallelogram(0, 0, 45, 5, 5, fireworkColor);
+            IFirework f = FireworkFactory.CreateFirework(_screen.Width, _screen.Height, fireworkColor, p);
+            _fireworkEnvironment.AddFirework(f, true);
+        }
+
+        //needs custom explosion pattern to have the same launch velocity
+        if (_customKeyboard.IsKeyClicked(Keys.L))
+        {
+            int screenSplit = _screen.Width / 5;
+            //reset game time in environment
+            _fireworkEnvironment.Reset();
+
+            //Group 1: regular fireworks that go up
+            IFirework[] group1 = {
+                FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, 0, _screen.Height, fireworkColor, new Vector(0, -9), 30),
+                FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, _screen.Width, _screen.Height, fireworkColor, new Vector(0, -9), 30),
+                FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, screenSplit, _screen.Height, fireworkColor, new Vector(0, -11), 45),
+                FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, _screen.Width - screenSplit, _screen.Height, fireworkColor, new Vector(0, -11), 45),
+                FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, screenSplit * 2, _screen.Height, fireworkColor, new Vector(0, -13), 60),
+                FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, _screen.Width - screenSplit * 2, _screen.Height, fireworkColor, new Vector(0, -13), 60),
+            };
+
+            //Group 2: fireworks that launch to the left
+            IFirework[] group2 =
+            {
+                FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, 0, _screen.Height, fireworkColor, new Vector(2, -9), 30),
+                FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, screenSplit, _screen.Height, fireworkColor, new Vector(4, -9), 30),
+                FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, screenSplit * 2, _screen.Height, fireworkColor, new Vector(6, -9), 45)
+            };
+
+            //Group 3: fireworks that launch to the right
+            IFirework[] group3 = {
+                FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, _screen.Width, _screen.Height, fireworkColor, new Vector(-2, -9), 30),
+                FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, _screen.Width - screenSplit, _screen.Height, fireworkColor, new Vector(-4, -9), 30),
+                FireworkFactory.CreateCustomFirework(_screen.Width, _screen.Height, _screen.Width - screenSplit * 2, _screen.Height, fireworkColor, new Vector(-6, -9), 45)
+            };
+
+            //launch group 1 immediately, the others update after a delay in fireworksEnvironment
+            foreach (var firework in group1)
+            {
+                _fireworkEnvironment.AddFirework(firework, true, 1);
+            }
+            foreach (var firework in group2)
+            {
+                _fireworkEnvironment.AddFirework(firework, false, 2);
+            }
+            foreach (var firework in group3)
+            {
+                _fireworkEnvironment.AddFirework(firework, false, 3);
+            }
         }
 
         base.Update(gameTime);
         _customKeyboard.Update();
-        _fireworkEnvironment.Update();
+
+        //https://docs.monogame.net/api/Microsoft.Xna.Framework.GameTime.html#Microsoft_Xna_Framework_GameTime_ElapsedGameTime
+        //game time logic taken from: https://community.monogame.net/t/gametime/17280 
+        
+        _fireworkEnvironment.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
         _fireworkEnvironment.Clear();
     }
 

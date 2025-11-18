@@ -35,7 +35,7 @@ public struct Vector
         newY = a.Y - b.Y;
         return new Vector(newX, newY);
     }
-    public static Vector operator *(Vector a, int scalar)
+    public static Vector operator *(Vector a, float scalar)
     {
         float newX, newY;
         newX = a.X * scalar;
