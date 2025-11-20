@@ -67,24 +67,30 @@ public class FireworksSimulator : Game
         if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
             Exit();
 
+        if (_customKeyboard.IsKeyClicked(Keys.Space))
+        {
+            IFirework f = FireworkFactory.CreateFirework(_screen.Width, _screen.Height, fireworkColor);
+            _fireworkEnvironment.AddFirework(f, true);
+        }
+
         if (_customKeyboard.IsKeyClicked(Keys.R))
         {
             IShape r = ShapesFactory.CreateRectangle(0, 0, 5, 5, fireworkColor);
-            IFirework f = FireworkFactory.CreateFirework(_screen.Width, _screen.Height, fireworkColor, r);
+            IFirework f = FireworkFactory.CreateShapeFirework(_screen.Width, _screen.Height, fireworkColor, r);
             _fireworkEnvironment.AddFirework(f, true);
         }
         
         if (_customKeyboard.IsKeyClicked(Keys.C))
         {
             IShape c = ShapesFactory.CreateCircle(0, 0, 2, fireworkColor);
-            IFirework f = FireworkFactory.CreateFirework(_screen.Width, _screen.Height, fireworkColor, c);
+            IFirework f = FireworkFactory.CreateShapeFirework(_screen.Width, _screen.Height, fireworkColor, c);
             _fireworkEnvironment.AddFirework(f, true);
         }
 
         if (_customKeyboard.IsKeyClicked(Keys.H))
         {
             IShape p = ShapesFactory.CreateParallelogram(0, 0, 45, 5, 5, fireworkColor);
-            IFirework f = FireworkFactory.CreateFirework(_screen.Width, _screen.Height, fireworkColor, p);
+            IFirework f = FireworkFactory.CreateShapeFirework(_screen.Width, _screen.Height, fireworkColor, p);
             _fireworkEnvironment.AddFirework(f, true);
         }
 
