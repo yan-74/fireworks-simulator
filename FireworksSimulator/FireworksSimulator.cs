@@ -99,11 +99,11 @@ public class FireworksSimulator : Game
         {
             if (_customKeyboard.IsKeyDown(Keys.Left))
             {
-                _modeLaunchVelocity = new Vector(_modeLaunchVelocity.X - 0.2f, _modeLaunchVelocity.Y);
+                _modeLaunchVelocity = new Vector((float)Math.Round(_modeLaunchVelocity.X - 0.2f, 1), _modeLaunchVelocity.Y);
             }
             if (_customKeyboard.IsKeyDown(Keys.Right))
             {
-                _modeLaunchVelocity = new Vector(_modeLaunchVelocity.X + 0.2f, _modeLaunchVelocity.Y);
+                _modeLaunchVelocity = new Vector((float)Math.Round(_modeLaunchVelocity.X + 0.2f, 1), _modeLaunchVelocity.Y);
             }
 
             float scrollChange = (float)Math.Round(_customMouse.GetDeltaScroll() * 0.001f, 1);
@@ -247,7 +247,7 @@ public class FireworksSimulator : Game
         _spritesRenderer.End();
 
         _spriteBatch.Begin();
-        _spriteBatch.DrawString(_spriteFont, _modeLaunchVelocity.ToString(), new Vector2(375, 450), Color.Blue);
+        _spriteBatch.DrawString(_spriteFont, _modeLaunchVelocity.ToString(), new Vector2(350, 450), Color.White);
         _spriteBatch.End();
 
         _screen.UnSet();
