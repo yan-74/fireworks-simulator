@@ -31,6 +31,8 @@ namespace DrawingLibrary.Input
         private float _finalX;
         private float _finalY;
 
+        private int _scrollWheel;
+
         private static CustomMouse _instance = null;
         public static CustomMouse Instance
         {
@@ -47,6 +49,13 @@ namespace DrawingLibrary.Input
         public CustomMouse() {
             _previous = Mouse.GetState();
             _current = Mouse.GetState();
+        }
+
+        public int GetDeltaScroll()
+        {
+            //Console.WriteLine(_previous.ScrollWheelValue);
+            //Console.WriteLine(_current.ScrollWheelValue);
+            return _current.ScrollWheelValue - _previous.ScrollWheelValue;
         }
 
         public Vector2? GetScreenPosition(IScreen screen)

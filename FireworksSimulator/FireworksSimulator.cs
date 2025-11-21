@@ -8,6 +8,8 @@ using Microsoft.Xna.Framework.Input;
 using ShapeLibrary;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace FireworksSimulator;
 
@@ -21,11 +23,17 @@ public class FireworksSimulator : Game
     private FireworkEnvironment _fireworkEnvironment;
     private RenderTarget2D _renderTarget;
     private Screen _screen;
+
     private CustomKeyboard _customKeyboard;
+    private CustomMouse _customMouse;
+
     private Texture2D _fadeTexture;
 
     private bool _shootingMode;
     private Vector _modeLaunchVelocity;
+
+    private SpriteBatch _spriteBatch;
+    private SpriteFont _spriteFont;
 
     public FireworksSimulator()
     {
@@ -49,6 +57,8 @@ public class FireworksSimulator : Game
 
         _customKeyboard = CustomKeyboard.Instance;
 
+        _customMouse = CustomMouse.Instance;
+
         _backgroundColor = Color.White;
 
         _shootingMode = false;
@@ -64,6 +74,10 @@ public class FireworksSimulator : Game
         _fadeTexture = new Texture2D(GraphicsDevice, 1, 1);
 
         _fadeTexture.SetData(new[] { Color.White });
+
+        _spriteBatch = new SpriteBatch(GraphicsDevice);
+
+        _spriteFont = Content.Load<SpriteFont>("font1");
     }
 
     protected override void Update(GameTime gameTime)
@@ -92,8 +106,19 @@ public class FireworksSimulator : Game
                 _modeLaunchVelocity = new Vector(_modeLaunchVelocity.X + 0.2f, _modeLaunchVelocity.Y);
             }
 
+            float scrollChange = (float)Math.Round(_customMouse.GetDeltaScroll() * 0.001f, 1);
+            float newVelocity = (float)Math.Round(_modeLaunchVelocity.Y, 1) + scrollChange;
+            
+            //max velocity is 13
+            if (newVelocity >= -13 && newVelocity <= -7)
+            {
+                _modeLaunchVelocity = new Vector(_modeLaunchVelocity.X, newVelocity);
+            }
+
             if (_customKeyboard.IsKeyClicked(Keys.Space))
             {
+                Debug.WriteLine(scrollChange);
+                Debug.WriteLine(_modeLaunchVelocity);
                 //launch firework from middle of screen
                 IFirework f = FireworkFactory.CreateCustomFirework(
                     _screen.Width, _screen.Height, 
@@ -182,6 +207,7 @@ public class FireworksSimulator : Game
 
         base.Update(gameTime);
         _customKeyboard.Update();
+        _customMouse.Update();
 
         //https://docs.monogame.net/api/Microsoft.Xna.Framework.GameTime.html#Microsoft_Xna_Framework_GameTime_ElapsedGameTime
         //game time logic taken from: https://community.monogame.net/t/gametime/17280 
@@ -219,6 +245,11 @@ public class FireworksSimulator : Game
         _spritesRenderer.Begin(true);
         _spritesRenderer.Draw(_fadeTexture, new Rectangle(0, 0, _screen.Width, _screen.Height), Color.Black * 0.1f);
         _spritesRenderer.End();
+
+        _spriteBatch.Begin();
+        _spriteBatch.DrawString(_spriteFont, _modeLaunchVelocity.ToString(), new Vector2(375, 450), Color.Blue);
+        _spriteBatch.End();
+
         _screen.UnSet();
         _screen.Present(_spritesRenderer);
         base.Draw(gameTime);
