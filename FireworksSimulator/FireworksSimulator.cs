@@ -35,6 +35,8 @@ public class FireworksSimulator : Game
     private SpriteBatch _spriteBatch;
     private SpriteFont _spriteFont;
 
+    private List<IShape> _trajectoryPoints;
+
     public FireworksSimulator()
     {
         _graphics = new GraphicsDeviceManager(this);
@@ -63,6 +65,8 @@ public class FireworksSimulator : Game
 
         _shootingMode = false;
         _modeLaunchVelocity = new Vector(0, -10);
+
+        _trajectoryPoints = new List<IShape>();
 
         base.Initialize();
     }
@@ -97,6 +101,9 @@ public class FireworksSimulator : Game
 
         if (_shootingMode)
         {
+            //get list of circles that represent the trajectory of firework with given launch velocity
+            _trajectoryPoints = CalculateTrajectory(new Vector(_screen.Width / 2, _screen.Height), _modeLaunchVelocity);
+
             if (_customKeyboard.IsKeyDown(Keys.Left))
             {
                 _modeLaunchVelocity = new Vector((float)Math.Round(_modeLaunchVelocity.X - 0.2f, 1), _modeLaunchVelocity.Y);
@@ -216,10 +223,32 @@ public class FireworksSimulator : Game
         _fireworkEnvironment.Clear();
     }
 
+    private List<IShape> CalculateTrajectory(Vector initialPosition, Vector launchVelocity, int frames=60)
+    {
+        Colour white = new Colour(255, 255, 255);
+
+        //reuse particle to get trajectory of a launcher with same start pos and launch velocity
+        IParticle temp = ParticleFactory.CreateParticle(initialPosition.X, initialPosition.Y, white, 9999);
+        temp.ApplyGravity();
+        temp.ApplyVelocity(launchVelocity);
+
+        //list of circles that will get drawn later for the trajectory
+        List<IShape> points = new List<IShape>();
+
+        for(int i=0; i<frames; i++)
+        {
+            temp.Update();
+            points.Add(ShapesFactory.CreateCircle(temp.Position.X, temp.Position.Y, 1.0f, white));
+        }
+
+        return points;
+    } 
+
     protected override void Draw(GameTime gameTime)
     {
         _screen.Set();
-        //GraphicsDevice.Clear(_backgroundColor);
+
+        _shapesRenderer.Begin();
 
         // TODO: Add your drawing code here
         foreach (IFirework f in _fireworkEnvironment.Fireworks)
@@ -229,25 +258,32 @@ public class FireworksSimulator : Game
             {
                 foreach(IParticle p in f.Particles)
                 {
-                    _shapesRenderer.Begin();
                     _shapesRenderer.DrawShape(p.Circle, 2 );
-                    _shapesRenderer.End();
                 }
             }
             //draw launcher particle if not exploded
             else
             {
-                _shapesRenderer.Begin();
                 _shapesRenderer.DrawShape(f.Launcher.Circle, 1);
-                _shapesRenderer.End();
             }     
         }
+
+        //draw list of circles to represent trajectory
+        if (_shootingMode)
+        {
+            foreach (IShape point in _trajectoryPoints)
+            {
+                _shapesRenderer.DrawShape(point, 2);
+            }
+        }
+        _shapesRenderer.End();
+
         _spritesRenderer.Begin(true);
         _spritesRenderer.Draw(_fadeTexture, new Rectangle(0, 0, _screen.Width, _screen.Height), Color.Black * 0.1f);
         _spritesRenderer.End();
 
         _spriteBatch.Begin();
-        _spriteBatch.DrawString(_spriteFont, _modeLaunchVelocity.ToString(), new Vector2(350, 450), Color.White);
+        _spriteBatch.DrawString(_spriteFont, _modeLaunchVelocity.ToString(), new Vector2(325, 450), Color.White);
         _spriteBatch.End();
 
         _screen.UnSet();
