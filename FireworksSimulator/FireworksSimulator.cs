@@ -106,11 +106,17 @@ public class FireworksSimulator : Game
 
             if (_customKeyboard.IsKeyDown(Keys.Left))
             {
-                _modeLaunchVelocity = new Vector((float)Math.Round(_modeLaunchVelocity.X - 0.2f, 1), _modeLaunchVelocity.Y);
+                if(_modeLaunchVelocity.X >= -5.0f)
+                {
+                    _modeLaunchVelocity = new Vector((float)Math.Round(_modeLaunchVelocity.X - 0.2f, 1), _modeLaunchVelocity.Y);
+                }
             }
             if (_customKeyboard.IsKeyDown(Keys.Right))
             {
-                _modeLaunchVelocity = new Vector((float)Math.Round(_modeLaunchVelocity.X + 0.2f, 1), _modeLaunchVelocity.Y);
+                if(_modeLaunchVelocity.X <= 5.0f)
+                {
+                    _modeLaunchVelocity = new Vector((float)Math.Round(_modeLaunchVelocity.X + 0.2f, 1), _modeLaunchVelocity.Y);
+                }
             }
 
             float scrollChange = (float)Math.Round(_customMouse.GetDeltaScroll() * 0.001f, 1);
@@ -250,6 +256,14 @@ public class FireworksSimulator : Game
 
         _shapesRenderer.Begin();
 
+        //draw list of circles to represent trajectory
+        if (_shootingMode)
+        {
+            foreach (IShape point in _trajectoryPoints)
+            {
+                _shapesRenderer.DrawShape(point, 0.5f);
+            }
+        }
         // TODO: Add your drawing code here
         foreach (IFirework f in _fireworkEnvironment.Fireworks)
         {
@@ -268,23 +282,19 @@ public class FireworksSimulator : Game
             }     
         }
 
-        //draw list of circles to represent trajectory
-        if (_shootingMode)
-        {
-            foreach (IShape point in _trajectoryPoints)
-            {
-                _shapesRenderer.DrawShape(point, 2);
-            }
-        }
         _shapesRenderer.End();
 
         _spritesRenderer.Begin(true);
         _spritesRenderer.Draw(_fadeTexture, new Rectangle(0, 0, _screen.Width, _screen.Height), Color.Black * 0.1f);
         _spritesRenderer.End();
 
-        _spriteBatch.Begin();
-        _spriteBatch.DrawString(_spriteFont, _modeLaunchVelocity.ToString(), new Vector2(325, 450), Color.White);
-        _spriteBatch.End();
+        if (_shootingMode)
+        {
+            _spriteBatch.Begin();
+            _spriteBatch.DrawString(_spriteFont, _modeLaunchVelocity.ToString(), new Vector2(325, 450), Color.White);
+            _spriteBatch.DrawString(_spriteFont, "--[SHOOTING MODE ENABLED]--", new Vector2(0, 0), Color.Red);
+            _spriteBatch.End();
+        }
 
         _screen.UnSet();
         _screen.Present(_spritesRenderer);

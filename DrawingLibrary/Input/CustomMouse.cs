@@ -53,9 +53,7 @@ namespace DrawingLibrary.Input
 
         public int GetDeltaScroll()
         {
-            //Console.WriteLine(_previous.ScrollWheelValue);
-            //Console.WriteLine(_current.ScrollWheelValue);
-            return _current.ScrollWheelValue - _previous.ScrollWheelValue;
+            return (_current.ScrollWheelValue - _previous.ScrollWheelValue)*-1;
         }
 
         public Vector2? GetScreenPosition(IScreen screen)
