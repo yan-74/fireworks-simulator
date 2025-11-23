@@ -106,6 +106,7 @@ public class FireworksSimulator : Game
 
             if (_customKeyboard.IsKeyDown(Keys.Left))
             {
+                //max is -5.2 left, +5.2 right
                 if(_modeLaunchVelocity.X >= -5.0f)
                 {
                     _modeLaunchVelocity = new Vector((float)Math.Round(_modeLaunchVelocity.X - 0.2f, 1), _modeLaunchVelocity.Y);
@@ -130,8 +131,6 @@ public class FireworksSimulator : Game
 
             if (_customKeyboard.IsKeyClicked(Keys.Space))
             {
-                Debug.WriteLine(scrollChange);
-                Debug.WriteLine(_modeLaunchVelocity);
                 //launch firework from middle of screen
                 IFirework f = FireworkFactory.CreateCustomFirework(
                     _screen.Width, _screen.Height, 
