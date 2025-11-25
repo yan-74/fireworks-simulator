@@ -108,5 +108,17 @@ namespace Fireworks
             _thirdGroupLaunched = false;
             _totalTime = 0f;
         }
+
+        public bool CheckAllFireworksFinished()
+        {
+            foreach (Firework f in Fireworks)
+            {
+                if (!f.Exploded || f.Particles.Count > 0)
+                {
+                    return false;
+                }
+            } 
+            return true;
+        }
     }
 }
