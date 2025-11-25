@@ -39,3 +39,15 @@ then run it by typing dotnet run --project FireworksSimulator
 - Press the H key to launch a firework in the shape of a parallelogram
 
 - Press the L key to launch a firework display
+
+## Activating Shooting Mode:
+
+- Press the Enter Key to enter shooting mode, press Enter again to exit
+
+- Inside Shooting mode, pressing Space will shoot a firework from the middle of the screen
+
+- The trajectory shows the path that the firework will take
+
+- Use the left and right arrow keys to control the horizontal velocity of the firework
+
+- Scroll up with the mouse to increase the vertical velocity of the firework, scroll down to decrease
