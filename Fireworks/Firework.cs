@@ -11,8 +11,6 @@ namespace Fireworks
     {
         public bool Exploded { get; private set; }
 
-        public bool Finished { get => Exploded && Particles.Count == 0; } 
-
         public IParticle Launcher { get; }
 
         public List<IParticle> Particles { get; }
