@@ -15,6 +15,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShapeLibraryTests", "ShapeL
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FireworksTests", "FireworksTests\FireworksTests.csproj", "{B43A4090-A8DC-44EE-9A0F-63EC1C1FA41D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FireworksSimulationBenchmarking", "FireworksSimulationBenchmarking\FireworksSimulationBenchmarking.csproj", "{43D552F8-BEB0-40DC-86F1-5E5F745CC18C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -97,8 +99,23 @@ Global
 		{B43A4090-A8DC-44EE-9A0F-63EC1C1FA41D}.Release|x64.Build.0 = Release|Any CPU
 		{B43A4090-A8DC-44EE-9A0F-63EC1C1FA41D}.Release|x86.ActiveCfg = Release|Any CPU
 		{B43A4090-A8DC-44EE-9A0F-63EC1C1FA41D}.Release|x86.Build.0 = Release|Any CPU
+		{43D552F8-BEB0-40DC-86F1-5E5F745CC18C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{43D552F8-BEB0-40DC-86F1-5E5F745CC18C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{43D552F8-BEB0-40DC-86F1-5E5F745CC18C}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{43D552F8-BEB0-40DC-86F1-5E5F745CC18C}.Debug|x64.Build.0 = Debug|Any CPU
+		{43D552F8-BEB0-40DC-86F1-5E5F745CC18C}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{43D552F8-BEB0-40DC-86F1-5E5F745CC18C}.Debug|x86.Build.0 = Debug|Any CPU
+		{43D552F8-BEB0-40DC-86F1-5E5F745CC18C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{43D552F8-BEB0-40DC-86F1-5E5F745CC18C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{43D552F8-BEB0-40DC-86F1-5E5F745CC18C}.Release|x64.ActiveCfg = Release|Any CPU
+		{43D552F8-BEB0-40DC-86F1-5E5F745CC18C}.Release|x64.Build.0 = Release|Any CPU
+		{43D552F8-BEB0-40DC-86F1-5E5F745CC18C}.Release|x86.ActiveCfg = Release|Any CPU
+		{43D552F8-BEB0-40DC-86F1-5E5F745CC18C}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {28DEB37D-DD9C-491A-89C4-812E27CE2859}
 	EndGlobalSection
 EndGlobal
