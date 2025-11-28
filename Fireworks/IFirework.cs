@@ -9,11 +9,6 @@ namespace Fireworks
         bool Exploded { get; }
 
         /// <summary>
-        /// Indicates if the firework has finished exploding and all particles are removed
-        /// </summary>
-        bool Finished { get; }
-
-        /// <summary>
         /// The launched particle before the firework explodes
         /// </summary>
         IParticle Launcher { get; }

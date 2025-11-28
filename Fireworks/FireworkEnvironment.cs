@@ -72,8 +72,24 @@ namespace Fireworks
                 _thirdGroupLaunched = true;
             }
 
-            Parallel.ForEach(Fireworks, f => f.Update());
+            foreach (IFirework f in Fireworks)
+            {
+                f.Update();
+            }
         }
+
+        /*private void LaunchFireworks(int start, int end)
+        {
+            for (int i = start; i <= end; i++)
+            {
+                //only launch display fireworks if there are fireworks
+                //prevents index error of trying to launch at app start
+                if (i >= 0 && i < Fireworks.Count)
+                {
+                    Fireworks[i].Launch();
+                }
+            }
+        }*/
 
         public void Clear()
         {
@@ -95,9 +111,9 @@ namespace Fireworks
 
         public bool CheckAllFireworksFinished()
         {
-            foreach (IFirework f in Fireworks)
+            foreach (Firework f in Fireworks)
             {
-                if (!f.Finished)
+                if (!f.Exploded || f.Particles.Count > 0)
                 {
                     return false;
                 }
