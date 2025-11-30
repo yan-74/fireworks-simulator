@@ -11,7 +11,7 @@ namespace ShapeLibrary
     {
         public float Radius { get; }
 
-        public Vector Center { get; }
+        public Vector Center { get; set; }
 
         public Colour Colour { get; }
 

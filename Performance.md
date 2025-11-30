@@ -10,12 +10,16 @@ Average Debug Time(ms): 3.18ms
 Average Release Time(ms): 2.83ms
 
 Parallelizing FireworksEnvironment.Update:
-Average Debug Time(ms): 1.17ms
-Average Release Time(ms): 1.29ms
+Average Debug Time(ms): 2.7ms
+Average Release Time(ms): 2.32ms
 
 Adding Finished Property:
 Average Debug Time(ms): 2.86ms
 Average Release Time(ms): 1.75ms
+
+Updating Circle in Particle.Update():
+Average Debug Time(ms): 1.69ms
+Average Release Time(ms): 1.83ms
 
 ---------------------------------------
 Number of Fireworks: 50
@@ -25,12 +29,16 @@ Average Debug Time(ms): 17.4ms
 Average Release Time(ms): 3.88ms
 
 Parallelizing FireworksEnvironment.Update:
-Average Debug Time(ms): 4.86ms
+Average Debug Time(ms): 8.8ms
 Average Release Time(ms): 3.2ms
 
 Adding Finished Property:
 Average Debug Time(ms): 6.83ms
 Average Release Time(ms): 2.49ms
+
+Updating Circle in Particle.Update():
+Average Debug Time(ms): 7.14ms
+Average Release Time(ms): 8.49ms
 
 ---------------------------------------
 Number of Fireworks: 100
@@ -40,12 +48,16 @@ Average Debug Time(ms): 36.78ms
 Average Release Time(ms): 9.12ms
 
 Parallelizing FireworksEnvironment.Update:
-Average Debug Time(ms): 9.45ms
-Average Release Time(ms): 4.96ms
+Average Debug Time(ms): 22.67ms
+Average Release Time(ms): 6.48ms
 
 Adding Finished Property:
 Average Debug Time(ms): 13.08ms
 Average Release Time(ms): 4.81ms
+
+Updating Circle in Particle.Update():
+Average Debug Time(ms): 10.88ms
+Average Release Time(ms): 3.08ms
 
 ---------------------------------------
 Number of Fireworks: 500
@@ -55,12 +67,16 @@ Average Debug Time(ms): 196.09ms
 Average Release Time(ms): 68.73ms
 
 Parallelizing FireworksEnvironment.Update:
-Average Debug Time(ms): 76.81ms
-Average Release Time(ms): 53.21ms
+Average Debug Time(ms): 208.3ms
+Average Release Time(ms): 56.34ms
 
 Adding Finished Property:
-Average Debug Time(ms): 73.5ms
+Average Debug Time(ms): 163.33ms
 Average Release Time(ms): 43.13ms
+
+Updating Circle in Particle.Update():
+Average Debug Time(ms): 41.09ms
+Average Release Time(ms): 7.57ms
 
 ---------------------------------------
 
@@ -93,3 +109,6 @@ Inside FireworksEnvironment.Update, I can also parallelize the foreach loop that
 # Improvements Results:
 
 I first parallelized the foreach loop inside FireworksEnvironment.Update, since it seemed like an easy place to optimize, and the operation is independent. By changing one line of code, the Debug times were cut by more than two thirds, a massive improvement.
+Then I edited IFirework to have a Finished property that checks if that firework's Launcher is done and it has no particles. Then in FireworksEnvironment, I check that property instead of looping through every firework and accessing it's fields. This was also a pretty sizable improvement to performance, though not as much as the parallellization, since it was a rather small change.
+Finally I changed Particle.Update(), since I saw that it had a high CPU usage in the Heat Path. It said that creating a new circle was the most costly line, so I edited the ICircle interface to allow Center to be set, then I set the center with positions instead. 
+However, the performance impact was weird: For debug, the times did get reduced, but for release, launching 50 fireworks took longer than both 100 and 500, which became much faster. I think there's a bug or something because 7.57ms for 500 fireworks seems unrealistic. This might be due to some optimization done in Release, but I'm not sure exactly what.
