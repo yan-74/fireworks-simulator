@@ -95,9 +95,9 @@ namespace Fireworks
 
         public bool CheckAllFireworksFinished()
         {
-            foreach (IFirework f in Fireworks)
+            foreach (Firework f in Fireworks)
             {
-                if (!f.Finished)
+                if (!f.Exploded || f.Particles.Count > 0)
                 {
                     return false;
                 }

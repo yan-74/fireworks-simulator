@@ -18,7 +18,7 @@ class FireworksSimulationBenchmarking
         for (int i = 0; i < 4; i++)
         {
             double totalTime = 0;
-            
+
             switch (i)
             {
                 case 0:
@@ -34,7 +34,7 @@ class FireworksSimulationBenchmarking
                     numFireworks = 500;
                     break;
             }
-            
+
 
             for (int j = 0; j < runs; j++)
             {

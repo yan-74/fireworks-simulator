@@ -80,7 +80,6 @@ Average Release Time(ms): 7.57ms
 
 ---------------------------------------
 
-
 ## 2. How are the times different between debug and release?
 
 Release times are much shorter than Debug times, since Release gets rid of a lot of tools Debug has that we don't want to ship to clients. It also performs better optimization, so both of these things lead to faster times.

@@ -13,6 +13,7 @@ namespace Fireworks
         /// </summary>
         bool Finished { get; }
 
+
         /// <summary>
         /// The launched particle before the firework explodes
         /// </summary>
