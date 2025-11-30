@@ -13,6 +13,10 @@ Parallelizing FireworksEnvironment.Update:
 Average Debug Time(ms): 1.17ms
 Average Release Time(ms): 1.29ms
 
+Adding Finished Property:
+Average Debug Time(ms): 2.86ms
+Average Release Time(ms): 1.75ms
+
 ---------------------------------------
 Number of Fireworks: 50
 
@@ -23,6 +27,10 @@ Average Release Time(ms): 3.88ms
 Parallelizing FireworksEnvironment.Update:
 Average Debug Time(ms): 4.86ms
 Average Release Time(ms): 3.2ms
+
+Adding Finished Property:
+Average Debug Time(ms): 6.83ms
+Average Release Time(ms): 2.49ms
 
 ---------------------------------------
 Number of Fireworks: 100
@@ -35,6 +43,10 @@ Parallelizing FireworksEnvironment.Update:
 Average Debug Time(ms): 9.45ms
 Average Release Time(ms): 4.96ms
 
+Adding Finished Property:
+Average Debug Time(ms): 13.08ms
+Average Release Time(ms): 4.81ms
+
 ---------------------------------------
 Number of Fireworks: 500
 
@@ -45,6 +57,10 @@ Average Release Time(ms): 68.73ms
 Parallelizing FireworksEnvironment.Update:
 Average Debug Time(ms): 76.81ms
 Average Release Time(ms): 53.21ms
+
+Adding Finished Property:
+Average Debug Time(ms): 73.5ms
+Average Release Time(ms): 43.13ms
 
 ---------------------------------------
 
