@@ -11,7 +11,17 @@ namespace ShapeLibrary
     {
         public float Radius { get; }
 
-        public Vector Center { get; set; }
+        public Vector Center {
+            get => _center;
+            set
+            {
+                _center = value;
+                //reset vertices when center is changed
+                _vertices = null;
+            }
+        }
+
+        private Vector _center;
 
         public Colour Colour { get; }
 
@@ -39,7 +49,7 @@ namespace ShapeLibrary
                 throw new ArgumentNullException("colour must not be null");
             }
             Radius = radius;
-            Center = new Vector(X, Y);
+            _center = new Vector(X, Y);
             Colour = colour;
         }
 
@@ -52,8 +62,8 @@ namespace ShapeLibrary
             for (int i=0; i<numPoints; i++)
             {
                 float angle = angleBetween * i;
-                float X = Center.X + Radius * (float)Math.Cos(angle);
-                float Y = Center.Y + Radius * (float)Math.Sin(angle);
+                float X = _center.X + Radius * (float)Math.Cos(angle);
+                float Y = _center.Y + Radius * (float)Math.Sin(angle);
                 vertices.Add(new Vector(X, Y));
             }
             return vertices;
