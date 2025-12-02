@@ -61,7 +61,8 @@ namespace Fireworks
             Velocity += Acceleration;
             Acceleration = Acceleration;
 
-            Circle = ShapesFactory.CreateCircle(Position.X, Position.Y, Circle.Radius, Circle.Colour);
+            //Circle = ShapesFactory.CreateCircle(Position.X, Position.Y, Circle.Radius, Circle.Colour);
+            Circle.Center = new Vector(Position.X, Position.Y);
 
             _lifespan--;
         }

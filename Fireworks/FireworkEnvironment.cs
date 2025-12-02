@@ -72,24 +72,8 @@ namespace Fireworks
                 _thirdGroupLaunched = true;
             }
 
-            foreach (IFirework f in Fireworks)
-            {
-                f.Update();
-            }
+            Parallel.ForEach(Fireworks, f => f.Update());
         }
-
-        /*private void LaunchFireworks(int start, int end)
-        {
-            for (int i = start; i <= end; i++)
-            {
-                //only launch display fireworks if there are fireworks
-                //prevents index error of trying to launch at app start
-                if (i >= 0 && i < Fireworks.Count)
-                {
-                    Fireworks[i].Launch();
-                }
-            }
-        }*/
 
         public void Clear()
         {

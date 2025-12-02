@@ -30,6 +30,7 @@ namespace Fireworks.Tests
             Assert.AreEqual(100f, test.Launcher.Position.X);
             Assert.AreEqual(200f, test.Launcher.Position.Y);
             Assert.AreEqual(false, test.Exploded);
+            Assert.AreEqual(false, test.Finished);
             Assert.AreEqual(0, test.Particles.Count);
         }
         [TestMethod()]
@@ -103,6 +104,7 @@ namespace Fireworks.Tests
             //not sure how to test if particle gets removed since its a rand number
             Assert.AreNotEqual(initialPosition, test.Particles[0].Position);
             Assert.AreNotEqual(initialVelocity, test.Particles[0].Velocity);
+            Assert.AreEqual(false, test.Finished);
         }
     }
 }
